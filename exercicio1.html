@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+
+    <script>
+        window.onload = inicio;
+
+        function inicio() {
+            let botao = document.getElementById('botao');
+            botao.addEventListener('click', calcular);
+        }
+
+        function calcular() {
+            let temperatura = document.getElementById('temperatura').value;
+            let vento = document.getElementById('vento').value;
+            let umidade = document.getElementById('umidade').value;
+
+            let resultado = document.getElementById('resultado');
+            let imagem = document.getElementById('figura');
+
+            if (temperatura === '' || vento === '' || umidade === '') {
+                resultado.innerHTML = "Adicione todos os valores";
+                return;
+            }
+
+            temperatura = Number(temperatura);
+            vento = Number(vento);
+            umidade = Number(umidade);
+
+            if (temperatura > 28 && vento < 15 && umidade < 70) {
+                imagem.src = 'piscina.png';
+
+            } else if (temperatura > 20 && temperatura < 26 && vento < 20 && umidade < 80) {
+                imagem.src = 'futebol.png';
+
+            } else if (temperatura > 18 && vento > 25 && umidade < 60) {
+                imagem.src = 'pipa.png';
+
+            } else if (temperatura < 15 || umidade > 85) {
+                imagem.src = 'cinema.png';
+
+            } else {
+                resultado.innerHTML = "Nenhuma atividade para essas condições";
+            }
+        }
+
+
+
+    </script>
+
+
+</head>
+
+<body>
+    <label for="">temperatura:</label>
+    <input type="number" id="temperatura"><br>
+
+    <label for="">vento:</label>
+    <input type="number" id="vento"><br>
+
+    <label for="">umidade:</label>
+    <input type="number" id="umidade"><br>
+
+    <input type="button" value="Ver atividade" id="botao">
+    
+    <p id="resultado"></p>
+
+    <p>
+        <img src="" alt="" id="figura" width="300px">
+    </p>
+    
+</body>
+</html>
